@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+		<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - SOft Company</title>
+    <link rel="stylesheet" href="fontawesome-free-6.4.2-web/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/style-min.css">
+   
+</head>
+<body>
+    <section class="top_header">
+        <div class="header" id="top_header">
+            <a href="index.html" class="logo" ><strong>SOft Company</strong></a>
+            <a href="index.html" >الصفحةالرئيسيه/a>
+
+            <a href="protofilo.html">عنا</a>
+            
+            <a href="services.html">الخدمات</a>
+
+            <div class="down-list">
+                <div class="down-list-content">
+                </div>    
+            </div> 
+            <a href="signin.html">تسجيل دخول</a>
+            <a href="concat.html">تواصل معنا</a>
+
+
+            <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+                <i class="fa-solid fa-bars"></i></a>
+        </div>
+    </section>
+
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+
+                <h2 class="text-center">Sign In / Sign Up</h2>
+                
+                <form id="loginForm" class="auth-form">
+                    <h4>Sign In</h4>
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a valid email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+
+                        <div class="invalid-feedback">Password is required</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                </form>
+
+                <hr>
+
+                <form id="signupForm" class="auth-form">
+                    <h4>Create New Account</h4>
+                    <div class="form-group">
+                        <label for="signupName">Full Name:</label>
+                        <input type="text" id="signupName" class="form-control" required>
+                        <div class="invalid-feedback">Please enter your full name</
+
+div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email:</label>
+                        <input type="email" id="signupEmail" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a valid email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">Phone:</label>
+                        <input type="tel" id="signupPhone" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password:</label>
+                        <input type="password" 
+
+id="signupPassword" class="form-control" required>
+                        <div class="invalid-feedback">Password must be at least 6 characters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password:</label>
+                        <input type="password" id="confirmPassword" class="form-control" required>
+                        <div class="invalid-feedback">Passwords do not match</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Sign Up</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="footer">
+        <div class="footer_content">
+            <div class="comp1">
+                <div class="social">
+                    <a href="index.html"><h2>SOft Company</h2></a>
+                    <i class="fa-brands fa-square-facebook"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-github"></i>
+                    <i class="fa-solid fa-house"> </i>
+                </div>
+                <i class="fa-solid fa-location-dot"><span>5900 S. Lake Forest Drive Suite 300,McKinney, Dallas area, sanaa 
+
+75070 </span></i>
+                <i class="fa-solid fa-envelope"><span>concat@mohamedsoft.com</span></i>
+                <i class="fa-solid fa-phone-volume"> <span>+967771115549</span></i>
+                <button>request all </button>
+            </div>
+            <div class="comp2">
+                <div class="min_lnks">
+                    <a href="">About company soft  </a>
+                    <a href="">Become Our Agent  </a>
+                    <a href="">Privacy Policy  </a>
+                    <a href="">Terms of Use </a>
+                </div>
+                <div class="min-logo">
+                    <a href=""> <img src="../icons/financial-times-badge-white-2022-2023.svg" ></a>
+                    <a href=""><img src="../icons/companysoft-90933001.png" ></a>
+                </div>
+            </div>
+            <div class="comp3">
+                <h5>&copy 2023 COmpany SOft YEMEN . All rights reserved.</h5>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#loginForm').on('submit', 
+
+function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                const email = $('#loginEmail').val();
+                if (!validateEmail(email)) {
+                    $('#loginEmail').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#loginEmail').removeClass('is-invalid');
+                }
+                
+                const password = $('#loginPassword').val();
+                if (password.length < 1) {
+                    $('#loginPassword').addClass('is-invalid');
+                    isValid = false;
+
+                } else {
+                    $('#loginPassword').removeClass('is-invalid');
+                }
+                
+                if (isValid) {
+                    alert('Login successful!');
+                }
+            });
+            
+            $('#signupForm').on('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                const name = $('#signupName').val();
+                if (name.length < 3) {
+                    $('#signupName').addClass('is-invalid');
+
+                    isValid = false;
+                } else {
+                    $('#signupName').removeClass('is-invalid');
+                }
+                
+                const email = $('#signupEmail').val();
+                if (!validateEmail(email)) {
+                    $('#signupEmail').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#signupEmail').removeClass('is-invalid');
+                }
+                
+                const password = $('#signupPassword').val();
+                if (password.length < 6) {
+                    $
+
+('#signupPassword').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#signupPassword').removeClass('is-invalid');
+                }
+                
+                const confirmPassword = $('#confirmPassword').val();
+                if (password !== confirmPassword) {
+                    $('#confirmPassword').addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $('#confirmPassword').removeClass('is-invalid');
+                }
+                
+
+                if (isValid) {
+                    alert('Account created successfully!');
+                }
+            });
+            
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+        });
+    </script>
+</body>
+</html>
